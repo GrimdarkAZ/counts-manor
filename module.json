@@ -1,0 +1,89 @@
+{
+  "id": "lob-counts_manor-pk-v13",
+  "title": "Count's Manor",
+  "description": "Legends of Barovia the Counts Manor",
+  "version": "13.0.6",
+  "packs": [
+    {
+      "name": "adventure-5e",
+      "label": "Count's Manor (5e)",
+      "type": "Adventure",
+      "system": "dnd5e",
+      "path": "packs/adventure-5e",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "adventure-sa",
+      "label": "Count's Manor (SA)",
+      "type": "Adventure",
+      "path": "packs/adventure-sa",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "journals-sa",
+      "label": "LoB Journals",
+      "path": "packs/journals-sa",
+      "type": "JournalEntry",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Legends of Barovia",
+      "sorting": "a",
+      "color": "#000435",
+      "packs": [
+        "adventure-5e",
+        "adventure-sa"
+      ],
+      "folders": [
+        {
+          "name": "Open the Adventure below",
+          "sorting": "m",
+          "packs": [
+            "journals-sa"
+          ]
+        }
+      ]
+    }
+  ],
+  "authors": [
+    {
+      "name": "Pyram King",
+      "discord": "pyramking#8270",
+      "flags": {}
+    }
+  ],
+  "compatibility": {
+    "minimum": "13",
+    "verified": "13"
+  },
+  "relationships": {
+    "requires": [
+      {
+        "id": "monks-active-tiles",
+        "manifest": "https://github.com/ironmonk88/monks-active-tiles/releases/latest/download/module.json",
+        "type": "module",
+        "compatibility": {}
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/hooks.js"
+  ],
+  "styles": [
+    "styles/legends.css"
+  ],
+  "url": "https://pyramking.com/",
+   "manifest": "https://foundry.pyramking.com/LoB-CM-v13.json",
+  "download": "https://foundry.pyramking.com/LoB-CM-v13zip"
+}

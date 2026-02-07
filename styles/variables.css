@@ -1,0 +1,124 @@
+/* ---------------------------------------- */
+/*  Fonts                                   */
+/* ---------------------------------------- */
+
+@font-face {
+  font-family: "PK Goudy Medieval";
+  src: url("./Goudymedieval-K0Rl.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PK Goudy Medieval";
+  src: url("./Goudymedieval-K0Rl.ttf") format("truetype");
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------------------------------------- */
+/*  Variables                               */
+/* ---------------------------------------- */
+
+:root {
+  /* ---------------------------------------- */
+  /*  Typography                              */
+  /* ---------------------------------------- */
+
+  /* Header Font (used by h1–h6 in journals) */
+  --pklegends-font-headers: "PK Goudy Medieval", "Modesto Condensed", "Palatino Linotype", serif;
+
+  /* Header Color */
+  --pklegends-header-color: #1a1a1a;
+
+  /* Body Fonts */
+  --pklegends-font-modesto: "Modesto Condensed", "Palatino Linotype", serif;
+  --pklegends-font-roboto: Roboto, sans-serif;
+  --pklegends-font-roboto-condensed: "Roboto Condensed", sans-serif;
+  --pklegends-font-roboto-slab: "Roboto Slab", serif;
+
+  /* ---------------------------------------- */
+  /*  Font Sizes                              */
+  /* ---------------------------------------- */
+
+  --font-h1-size: 2rem;
+  --font-h2-size: 1.8rem;
+  --font-h3-size: 1.6rem;
+  --font-h4-size: 1.4rem;
+  --font-h5-size: 1.2rem;
+  --font-h6-size: 1rem;
+
+  --body-size: 1rem;
+
+  /* Utility Sizes */
+  --font-size-9: 0.5625rem;
+  --font-size-10: 0.625rem;
+  --font-size-23: 1.4375rem;
+  --font-size-30: 1.875rem;
+  --font-size-36: 2.25rem;
+  --font-size-42: 2.625rem;
+  --font-size-46: 2.875rem;
+
+  /* ---------------------------------------- */
+  /*  Colors                                  */
+  /* ---------------------------------------- */
+
+  --pklegends-blue: #052771;
+  --narrative-border: #42495e;
+
+  --pklegends-color-black: #000;
+  --pklegends-color-dark: #191813;
+  --pklegends-color-faint: #c9c7b8;
+  --pklegends-color-beige: #b5b3a4;
+  --pklegends-color-tan: #7a7971;
+  --pklegends-color-olive: #4b4a44;
+  --pklegends-color-crimson: #44191A;
+  --pklegends-color-groove: #eeede0;
+  --pklegends-color-gold: #9f9275;
+  --pklegends-color-red: #ed1c24;
+  --pklegends-color-blue: cornflowerblue;
+  --pklegends-color-green: #205b15;
+  --pklegends-color-maroon: #741b2b;
+
+  --pklegends-color-parchment: #f1ebe8;
+  --pklegends-color-card: #f8f4f1;
+
+  --pklegends-color-hp-1: #1b4b29;
+  --pklegends-color-hp-2: #3ba55d;
+  --pklegends-color-hp-3: #276d3c;
+
+  --pklegends-color-hd-1: #401f25;
+  --pklegends-color-hd-2: var(--pklegends-color-maroon);
+  --pklegends-color-hd-3: #500000;
+
+  --pklegends-color-sc-1: #433754;
+  --pklegends-color-sc-2: #776493;
+
+  --pklegends-color-iron-gray: #313131;
+  --pklegends-color-light-gray: #3d3d3d;
+
+  --pklegends-color-success: #006c00;
+  --pklegends-color-success-background: #c7d0c0;
+  --pklegends-color-success-critical: green;
+
+  --pklegends-color-failure: #6e0000;
+  --pklegends-color-failure-background: #ffdddd;
+  --pklegends-color-failure-critical: red;
+
+  /* ---------------------------------------- */
+  /*  Backgrounds & Shadows                   */
+  /* ---------------------------------------- */
+
+  --pklegends-background-10: rgba(0, 0, 0, 0.1);
+  --pklegends-background-5: rgba(0, 0, 0, 0.05);
+
+  --pklegends-border-light: 1px solid #CCC;
+  --pklegends-border-groove: 2px groove var(--pklegends-color-groove);
+  --pklegends-border-dotted: 1px dotted #bbb;
+
+  --pklegends-shadow-45: rgba(0, 0, 0, 0.45);
+  --pklegends-shadow-15: rgba(0, 0, 0, 0.15);
+  --pklegends-highlight-45: rgba(255, 255, 255, 0.45);
+}

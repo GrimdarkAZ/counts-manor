@@ -1,0 +1,387 @@
+/* =========================================================
+   Legends of Barovia — legends.css (Foundry v13)
+   - Loads variables + journal + blocks
+   - Applies global journal chrome/textures
+   - Ensures ALL headers use --pklegends-font-headers (Goudy)
+   - Covers View mode + Page Title + ProseMirror Edit mode
+   ========================================================= */
+
+@import url("./variables.css");
+@import url("./journal.css");
+@import url("./blocks.css");
+
+/* ----------------------------------------- */
+/*  Window chrome / handles / scrollbars      */
+/* ----------------------------------------- */
+
+.sheet.journal-entry.pkl .window-resizable-handle {
+  bottom: 1px;
+  right: 1px;
+}
+
+.sheet.journal-entry.pkl .scrollable {
+  scrollbar-width: thin;
+  scrollbar-color: var(--pklegends-blue) transparent;
+}
+
+.sheet.journal-entry.pkl .scrollable::-webkit-scrollbar-track {
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.sheet.journal-entry.pkl .scrollable::-webkit-scrollbar-thumb {
+  border: none;
+  background: var(--pklegends-blue);
+}
+
+/* ----------------------------------------- */
+/*  Background texture (journal content area) */
+/*  NOTE: this targets .journal-entry-content
+/* ----------------------------------------- */
+
+.sheet.journal-entry.pkl .journal-entry-content {
+  background:
+    url("ui/texture1.webp") no-repeat top center / auto 770px,
+    var(--pklegends-color-parchment) url("ui/texture2.webp") no-repeat bottom center / auto 704px;
+}
+
+/* ----------------------------------------- */
+/*  Page Title (e.g., "1. INTRODUCTION")      */
+/*  This is NOT the same as a content <h1>    */
+/* ----------------------------------------- */
+
+.sheet.journal-entry.pkl .journal-page-header h1,
+.sheet.journal-entry.pkl .journal-page-header .page-title {
+  font-family: var(--pklegends-font-headers, var(--pklegends-font-modesto, serif)) !important;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+  color: var(--pklegends-blue);
+}
+
+/* ----------------------------------------- */
+/*  Content headings (VIEW MODE)              */
+/*  Force header font var everywhere          */
+/* ----------------------------------------- */
+
+.sheet.journal-entry.pkl .journal-entry-content h1,
+.sheet.journal-entry.pkl .journal-entry-content h2,
+.sheet.journal-entry.pkl .journal-entry-content h3,
+.sheet.journal-entry.pkl .journal-entry-content h4,
+.sheet.journal-entry.pkl .journal-entry-content h5,
+.sheet.journal-entry.pkl .journal-entry-content h6,
+.sheet.journal-entry.pkl .journal-page-content h1,
+.sheet.journal-entry.pkl .journal-page-content h2,
+.sheet.journal-entry.pkl .journal-page-content h3,
+.sheet.journal-entry.pkl .journal-page-content h4,
+.sheet.journal-entry.pkl .journal-page-content h5,
+.sheet.journal-entry.pkl .journal-page-content h6 {
+  font-family: var(--pklegends-font-headers, var(--pklegends-font-modesto, serif));
+  font-weight: bold;
+  border-bottom: none;
+  color: var(--pklegends-blue);
+}
+
+/* Heading sizes (you can swap these to your --font-hX-size vars if you prefer) */
+.sheet.journal-entry.pkl .journal-entry-content h1 { font-size: 2.5em; }
+.sheet.journal-entry.pkl .journal-entry-content h2 { font-size: 2em; }
+.sheet.journal-entry.pkl .journal-entry-content h3 { font-size: 1.5em; }
+
+/* If you want h4 smaller but still “header font”, keep it consistent */
+.sheet.journal-entry.pkl .journal-entry-content h4 {
+  font-size: 1.1em;
+}
+
+/* ----------------------------------------- */
+/*  Journal entry title (input)               */
+/* ----------------------------------------- */
+
+.sheet.journal-entry.pkl .journal-header .title {
+  border: 1px solid transparent;
+  transition: all 250ms ease;
+  font-size: var(--font-size-46);
+  font-family: var(--pklegends-font-headers, var(--pklegends-font-modesto, serif));
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.sheet.journal-entry.pkl .journal-header .title:hover,
+.sheet.journal-entry.pkl .journal-header .title:focus {
+  border: 1px solid var(--pklegends-blue);
+  box-shadow: 0 0 6px var(--pklegends-blue);
+}
+
+.sheet.journal-entry.pkl .journal-header .title:disabled {
+  background: none;
+  color: var(--color-text-dark-primary);
+}
+
+/* ----------------------------------------- */
+/*  Editor (edit button icon)                 */
+/* ----------------------------------------- */
+
+.sheet.journal-entry.pkl .edit-container .editor-edit {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.sheet.journal-entry.pkl .edit-container .editor-edit > i::before {
+  content: "\f52d";
+}
+
+/* ----------------------------------------- */
+/*  Body font for page content                */
+/* ----------------------------------------- */
+
+.sheet.journal-entry.pkl .journal-page-content {
+  font-family: var(--pklegends-font-roboto-condensed);
+}
+
+/* Passive check underline styling */
+.sheet.journal-entry.pkl .journal-page-content .passive-check {
+  text-decoration-color: currentcolor;
+  text-decoration-style: dashed;
+  text-underline-offset: 2px;
+}
+
+/* Content links & enrichers */
+.sheet.journal-entry.pkl .journal-page-content a:is(.content-link, .inline-roll),
+.sheet.journal-entry.pkl .journal-page-content .roll-link a {
+  background: transparent;
+  border: none;
+  text-decoration: underline currentcolor;
+  text-underline-offset: 2px;
+}
+
+.sheet.journal-entry.pkl .journal-page-content a:is(.content-link, .inline-roll) > i,
+.sheet.journal-entry.pkl .journal-page-content .roll-link a > i {
+  color: var(--pklegends-color-black);
+  opacity: 0.75;
+  transition: opacity 250ms ease;
+}
+
+.sheet.journal-entry.pkl .journal-page-content a:is(.content-link, .inline-roll).broken,
+.sheet.journal-entry.pkl .journal-page-content .roll-link a.broken {
+  color: var(--pklegends-color-maroon);
+  cursor: not-allowed;
+}
+
+.sheet.journal-entry.pkl .journal-page-content a:is(.content-link, .inline-roll).broken > i,
+.sheet.journal-entry.pkl .journal-page-content .roll-link a.broken > i {
+  color: currentcolor;
+}
+
+.sheet.journal-entry.pkl .journal-page-content a:is(.content-link, .inline-roll):hover,
+.sheet.journal-entry.pkl .journal-page-content .roll-link a:hover {
+  text-shadow: none;
+}
+
+.sheet.journal-entry.pkl .journal-page-content a:is(.content-link, .inline-roll):hover > i,
+.sheet.journal-entry.pkl .journal-page-content .roll-link a:hover > i {
+  opacity: 1;
+}
+
+.sheet.journal-entry.pkl .journal-page-content a:is(.content-link, .inline-roll):focus-visible,
+.sheet.journal-entry.pkl .journal-page-content .roll-link a:focus-visible {
+  text-shadow: 0 0 8px var(--color-shadow-primary);
+}
+
+/* Request links */
+.sheet.journal-entry.pkl .journal-page-content .roll-link a[data-action="request"] {
+  text-decoration: none;
+}
+
+.sheet.journal-entry.pkl .journal-page-content .roll-link a[data-action="request"]::before {
+  content: "\f105";
+  font-family: var(--font-awesome);
+  font-weight: bold;
+  margin: 0 4px 0 -6px;
+  font-size: var(--font-size-10);
+  color: var(--color-text-light-6);
+}
+
+/* D20 icon (keep your original black d20 here) */
+.sheet.journal-entry.pkl .journal-page-content .roll-link a > i.fa-dice-d20,
+.sheet.journal-entry.pkl .journal-page-content a.inline-roll > i.fa-dice-d20 {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  background: url("../../icons/svg/d20-black.svg") no-repeat center / contain;
+  vertical-align: middle;
+}
+
+.sheet.journal-entry.pkl .journal-page-content .roll-link a > i.fa-dice-d20::before,
+.sheet.journal-entry.pkl .journal-page-content a.inline-roll > i.fa-dice-d20::before {
+  content: unset;
+}
+
+/* Embed captions */
+.sheet.journal-entry.pkl .journal-page-content .content-embed figcaption cite {
+  display: block;
+  text-align: right;
+}
+
+.sheet.journal-entry.pkl .journal-page-content .content-embed figcaption cite::before {
+  content: "-";
+}
+
+/* Caption-top embeds */
+.sheet.journal-entry.pkl .journal-page-content figure.content-embed.caption-top {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  margin: 0 0 2rem 0;
+}
+
+.sheet.journal-entry.pkl .journal-page-content figure.content-embed.caption-top table,
+.sheet.journal-entry.pkl .journal-page-content figure.content-embed.caption-top img {
+  order: 2;
+}
+
+.sheet.journal-entry.pkl .journal-page-content figure.content-embed.caption-top cite {
+  position: absolute;
+  inset: 100% 0 auto auto;
+}
+
+.sheet.journal-entry.pkl .journal-page-content figure.content-embed.caption-top .embed-caption {
+  font-weight: normal;
+  text-align: left;
+  font-style: italic;
+}
+
+/* Narrative blocks */
+.sheet.journal-entry.pkl .journal-page-content .fvtt.narrative {
+  position: relative;
+  margin: 1.5rem 1rem;
+  padding: 1rem 1.5rem;
+  background-color: var(--pklegends-color-card);
+  border-left: 1px solid var(--pklegends-blue);
+  border-right: 1px solid var(--pklegends-blue);
+  text-align: justify;
+  --dot-size: 8px;
+}
+
+.sheet.journal-entry.pkl .journal-page-content .fvtt.narrative::before,
+.sheet.journal-entry.pkl .journal-page-content .fvtt.narrative::after,
+.sheet.journal-entry.pkl .journal-page-content .fvtt.narrative > p:last-of-type::before,
+.sheet.journal-entry.pkl .journal-page-content .fvtt.narrative > p:last-of-type::after {
+  content: "";
+  position: absolute;
+  width: var(--dot-size);
+  height: var(--dot-size);
+  border-radius: 100%;
+  background: var(--pklegends-blue);
+}
+
+.sheet.journal-entry.pkl .journal-page-content .fvtt.narrative::before,
+.sheet.journal-entry.pkl .journal-page-content .fvtt.narrative::after {
+  top: calc(var(--dot-size) / -2);
+}
+
+.sheet.journal-entry.pkl .journal-page-content .fvtt.narrative::before,
+.sheet.journal-entry.pkl .journal-page-content .fvtt.narrative > p:last-of-type::before {
+  left: calc(var(--dot-size) / -2);
+}
+
+.sheet.journal-entry.pkl .journal-page-content .fvtt.narrative::after,
+.sheet.journal-entry.pkl .journal-page-content .fvtt.narrative > p:last-of-type::after {
+  right: calc(var(--dot-size) / -2);
+}
+
+.sheet.journal-entry.pkl .journal-page-content .fvtt.narrative > p:last-of-type::before,
+.sheet.journal-entry.pkl .journal-page-content .fvtt.narrative > p:last-of-type::after {
+  bottom: calc(var(--dot-size) / -2);
+}
+
+/* Quest / advice blocks */
+.sheet.journal-entry.pkl .journal-page-content .fvtt:is(.quest, .advice) {
+  --img-size: 64px;
+  position: relative;
+  background-color: var(--pklegends-color-card);
+  border: 2px solid var(--pklegends-blue);
+  box-shadow: 1px 3px 5px var(--pklegends-shadow-15);
+  margin: 1rem 1rem 1rem calc(var(--img-size) / 2);
+  padding: 0.75rem 0.75rem 0.75rem calc(var(--img-size) / 2 + 0.75rem);
+}
+
+.sheet.journal-entry.pkl .journal-page-content .fvtt:is(.quest, .advice) article > p:last-child {
+  margin-bottom: 0;
+}
+
+.sheet.journal-entry.pkl .journal-page-content .fvtt:is(.quest, .advice) > figure {
+  position: absolute;
+  width: var(--img-size);
+  height: var(--img-size);
+  margin: 0;
+  left: calc(var(--img-size) / -2);
+  top: calc(50% - var(--img-size) / 2);
+}
+
+.sheet.journal-entry.pkl .journal-page-content .fvtt:is(.quest, .advice) > figure img {
+  border: none;
+  width: 100%;
+  height: 100%;
+}
+
+.sheet.journal-entry.pkl .journal-page-content .fvtt:is(.quest, .advice) > figure img.round {
+  background: var(--pklegends-color-light-gray);
+  border: 4px solid var(--pklegends-blue);
+  border-radius: 100%;
+  box-shadow: 0 0 4px var(--pklegends-shadow-45);
+}
+
+/* Notable callout */
+.sheet.journal-entry.pkl .journal-page-content aside.notable {
+  background-color: #d8e3e3;
+  margin: 30px 5px;
+  padding: 20px 28px 25px 30px;
+  border-width: 3px 1px;
+  border-style: solid;
+  border-color: #231f20 #b3b3b3;
+  filter: drop-shadow(0 5px 8px var(--pklegends-shadow-15));
+}
+
+.sheet.journal-entry.pkl .journal-page-content aside.notable::before,
+.sheet.journal-entry.pkl .journal-page-content aside.notable::after {
+  content: "";
+  background-image: url(ui/notable-right-corner.svg), url(ui/notable-left-corner.svg);
+  background-position: 0, 100%;
+  background-size: contain;
+  background-repeat: no-repeat;
+  height: 11px;
+  position: absolute;
+  left: 0;
+  z-index: -1;
+}
+
+.sheet.journal-entry.pkl .journal-page-content aside.notable::before {
+  top: -13px;
+  right: 0;
+}
+
+.sheet.journal-entry.pkl .journal-page-content aside.notable::after {
+  bottom: -13px;
+  right: 0;
+  transform: scaleY(-1);
+}
+
+.sheet.journal-entry.pkl .journal-page-content aside.notable p:last-of-type {
+  margin-bottom: 0;
+}
+
+/* ----------------------------------------- */
+/*  ProseMirror (EDIT MODE) heading font      */
+/*  IMPORTANT: needed for editor headings     */
+/* ----------------------------------------- */
+
+/* Edit mode (ProseMirror) headers */
+.sheet.journal-entry.pkl .prosemirror h1,
+.sheet.journal-entry.pkl .prosemirror h2,
+.sheet.journal-entry.pkl .prosemirror h3,
+.sheet.journal-entry.pkl .prosemirror h4,
+.sheet.journal-entry.pkl .prosemirror h5,
+.sheet.journal-entry.pkl .prosemirror h6 {
+  font-family: var(--pklegends-font-headers) !important;
+  color: var(--pklegends-header-color) !important;
+  font-weight: bold;   !important;
+}

@@ -1,0 +1,15 @@
+2026/01/15-08:40:53.179 b60 Recovering log #793
+2026/01/15-08:40:53.188 b60 Delete type=0 #793
+2026/01/15-08:40:53.188 b60 Delete type=3 #792
+2026/01/15-08:44:18.829 7938 Level-0 table #797: started
+2026/01/15-08:44:18.835 7938 Level-0 table #797: 148684 bytes OK
+2026/01/15-08:44:18.840 7938 Delete type=0 #795
+2026/01/15-08:44:18.849 7938 Manual compaction at level-0 from '!adventures!2av309YsFOxVznjB' @ 72057594037927935 : 1 .. '!adventures!2av309YsFOxVznjB' @ 0 : 0; will stop at (end)
+2026/01/15-08:44:18.865 7938 Manual compaction at level-1 from '!adventures!2av309YsFOxVznjB' @ 72057594037927935 : 1 .. '!adventures!2av309YsFOxVznjB' @ 0 : 0; will stop at '!adventures!2av309YsFOxVznjB' @ 508 : 1
+2026/01/15-08:44:18.865 7938 Compacting 1@1 + 1@2 files
+2026/01/15-08:44:18.872 7938 Generated table #798@1: 1 keys, 148684 bytes
+2026/01/15-08:44:18.872 7938 Compacted 1@1 + 1@2 files => 148684 bytes
+2026/01/15-08:44:18.877 7938 compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/01/15-08:44:18.877 7938 Delete type=2 #791
+2026/01/15-08:44:18.877 7938 Delete type=2 #797
+2026/01/15-08:44:18.889 7938 Manual compaction at level-1 from '!adventures!2av309YsFOxVznjB' @ 508 : 1 .. '!adventures!2av309YsFOxVznjB' @ 0 : 0; will stop at (end)

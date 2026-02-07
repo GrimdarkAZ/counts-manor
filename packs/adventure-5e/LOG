@@ -1,0 +1,8 @@
+2026/01/15-08:44:43.584 41fc Recovering log #332
+2026/01/15-08:44:43.595 41fc Delete type=0 #332
+2026/01/15-08:44:43.595 41fc Delete type=3 #330
+2026/01/15-08:47:32.025 9efc Level-0 table #338: started
+2026/01/15-08:47:32.025 9efc Level-0 table #338: 0 bytes OK
+2026/01/15-08:47:32.031 9efc Delete type=0 #336
+2026/01/15-08:47:32.032 9efc Manual compaction at level-0 from '!adventures!N63YevXMYeDZPCMh' @ 72057594037927935 : 1 .. '!adventures!N63YevXMYeDZPCMh' @ 0 : 0; will stop at (end)
+2026/01/15-08:47:32.032 9efc Manual compaction at level-1 from '!adventures!N63YevXMYeDZPCMh' @ 72057594037927935 : 1 .. '!adventures!N63YevXMYeDZPCMh' @ 0 : 0; will stop at (end)

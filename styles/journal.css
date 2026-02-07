@@ -1,0 +1,387 @@
+/* =========================================
+   Legends of Barovia - Journal Styling (v13)
+   Scope: ONLY journals using the "pkl" sheet
+   ========================================= */
+
+/* Root scope for your custom journal sheet */
+.sheet.journal-entry.pkl {
+  --dnd5e-color-gold: var(--pklegends-blue);
+}
+
+/* -----------------------------------------
+   Main page frame + background
+   ----------------------------------------- */
+.sheet.journal-entry.pkl .journal-sheet-container .journal-entry-content {
+  border-image-slice: 171 263 181 136;
+  border-image-width: 40px 40px 40px 40px;
+  border-image-repeat: stretch stretch;
+  border-image-source: url("../styles/ui/right-border2.webp");
+
+  background-image: url("../styles/ui/page-background2.webp");
+  background-size: cover;
+
+  padding-bottom: 20px;
+}
+
+/* -----------------------------------------
+   Scroll container (keep scrolling working)
+   NOTE: do NOT set overflow/position hacks here
+   ----------------------------------------- */
+.sheet.journal-entry.pkl .scrollable {
+  padding: 0 0.5rem 1rem 1rem;
+}
+
+/* -----------------------------------------
+   Page Title (Top header like "2. Manor")
+   ----------------------------------------- */
+.sheet.journal-entry.pkl .journal-page-header h1,
+.sheet.journal-entry.pkl .journal-page-header .page-title {
+  font-family: var(--pklegends-font-headers, var(--pklegends-font-modesto, serif)) !important;
+  letter-spacing: 0.04em;
+  color: var(--pklegends-header-color, #1a1a1a) !important;
+  font-weight: 700;
+}
+
+/* -----------------------------------------
+   Journal header / entry title (input field)
+   ----------------------------------------- */
+.sheet.journal-entry.pkl .journal-header {
+  margin: 1rem 0 0;
+}
+
+.sheet.journal-entry.pkl .journal-header input.title {
+  background: none;
+  font-family: var(--pklegends-font-headers, var(--pklegends-font-modesto, serif));
+  color: var(--pklegends-header-color, #1a1a1a);
+  font-weight: 700;
+}
+
+.sheet.journal-entry.pkl .journal-header input.title:focus {
+  box-shadow: 0 0 5px var(--pklegends-blue);
+}
+
+/* Ensure page wrapper margin is removed */
+.sheet.journal-entry.pkl .journal-entry-content .journal-entry-pages {
+  margin: 0;
+}
+
+/* -----------------------------------------
+   Links / Rolls
+   ----------------------------------------- */
+.sheet.journal-entry.pkl .journal-entry-content a:is(.content-link, .inline-roll),
+.sheet.journal-entry.pkl .journal-entry-content span.roll-link a {
+  text-decoration-color: var(--pklegends-blue);
+  padding: 0;
+}
+
+.sheet.journal-entry.pkl .journal-entry-content a:is(.content-link, .inline-roll) i,
+.sheet.journal-entry.pkl .journal-entry-content span.roll-link a i {
+  color: var(--pklegends-blue);
+}
+
+.sheet.journal-entry.pkl .journal-entry-content a.content-link:hover,
+.sheet.journal-entry.pkl .journal-entry-content a.editor-edit:hover {
+  text-shadow: 0 0 8px var(--pklegends-blue);
+}
+
+.sheet.journal-entry.pkl .journal-entry-content a[data-action="request"] i {
+  color: var(--pklegends-blue);
+}
+
+/* Custom d20 icon */
+.sheet.journal-entry.pkl .journal-entry-content .roll-link a > i.fa-dice-d20,
+.sheet.journal-entry.pkl .journal-entry-content a.inline-roll > i.fa-dice-d20 {
+  background: url("../assets/ui/d20-green.svg") no-repeat center / contain;
+  color: transparent;
+}
+
+/* -----------------------------------------
+   Sidebar buttons / hover
+   ----------------------------------------- */
+.sheet.journal-entry.pkl .sidebar a:hover {
+  text-shadow: 0 0 8px var(--pklegends-blue);
+}
+
+.sheet.journal-entry.pkl .sidebar button {
+  background: var(--pklegends-blue);
+  border: 1px solid var(--narrative-border);
+  color: #fff;
+}
+
+.sheet.journal-entry.pkl .sidebar button:hover,
+.sheet.journal-entry.pkl .sidebar button:focus {
+  box-shadow: 0 0 5px var(--pklegends-blue);
+}
+
+/* -----------------------------------------
+   Book navigation
+   ----------------------------------------- */
+.sheet.journal-entry.pkl .book-navigation {
+  flex-grow: 0;
+  padding: 5px 0;
+  margin: 0 10px 10px;
+  border: none;
+  opacity: 0.2;
+  transition: all 0.5s ease-out;
+}
+
+.sheet.journal-entry.pkl .book-navigation:hover {
+  opacity: 1;
+}
+
+.sheet.journal-entry.pkl .book-navigation ul {
+  display: flex;
+  gap: 5px;
+  margin: 0;
+  padding-inline: 1rem;
+  list-style: none;
+}
+
+.sheet.journal-entry.pkl .book-navigation li {
+  flex: 1 1 33%;
+}
+
+.sheet.journal-entry.pkl .book-navigation a {
+  display: block;
+  border: none;
+  background: none;
+  text-align: center;
+  text-decoration: none;
+}
+
+.sheet.journal-entry.pkl .book-navigation a[rel="prev"] {
+  text-align: start;
+}
+
+.sheet.journal-entry.pkl .book-navigation a[rel="prev"]::before {
+  content: "\f060";
+  font-family: var(--font-awesome);
+  font-weight: bold;
+  padding-inline-end: 2px;
+}
+
+.sheet.journal-entry.pkl .book-navigation a[rel="next"] {
+  text-align: end;
+}
+
+.sheet.journal-entry.pkl .book-navigation a[rel="next"]::after {
+  content: "\f061";
+  font-family: var(--font-awesome);
+  font-weight: bold;
+  padding-inline-start: 2px;
+}
+
+.sheet.journal-entry.pkl .book-navigation a.parent {
+  text-align: center;
+}
+
+.sheet.journal-entry.pkl .book-navigation a.parent::before {
+  content: "\f062";
+  font-family: var(--font-awesome);
+  font-weight: bold;
+  padding-inline-end: 3px;
+}
+
+/* -----------------------------------------
+   Images
+   ----------------------------------------- */
+.sheet.journal-entry.pkl img {
+  border: none;
+}
+
+/* =========================================
+   HEADERS: Use your custom font everywhere
+   ========================================= */
+
+/* View mode content headers */
+.sheet.journal-entry.pkl .journal-page-content h1,
+.sheet.journal-entry.pkl .journal-page-content h2,
+.sheet.journal-entry.pkl .journal-page-content h3,
+.sheet.journal-entry.pkl .journal-page-content h4,
+.sheet.journal-entry.pkl .journal-page-content h5,
+.sheet.journal-entry.pkl .journal-page-content h6,
+.sheet.journal-entry.pkl .journal-entry-content h1,
+.sheet.journal-entry.pkl .journal-entry-content h2,
+.sheet.journal-entry.pkl .journal-entry-content h3,
+.sheet.journal-entry.pkl .journal-entry-content h4,
+.sheet.journal-entry.pkl .journal-entry-content h5,
+.sheet.journal-entry.pkl .journal-entry-content h6 {
+  font-family: var(--pklegends-font-headers) !important;
+  color: var(--pklegends-header-color, #1a1a1a) !important;
+  font-weight: 700 !important;
+}
+
+/* Edit mode (ProseMirror) headers */
+.sheet.journal-entry.pkl .prosemirror h1,
+.sheet.journal-entry.pkl .prosemirror h2,
+.sheet.journal-entry.pkl .prosemirror h3,
+.sheet.journal-entry.pkl .prosemirror h4,
+.sheet.journal-entry.pkl .prosemirror h5,
+.sheet.journal-entry.pkl .prosemirror h6 {
+  font-family: var(--pklegends-font-headers) !important;
+  color: var(--pklegends-header-color, #1a1a1a) !important;
+  font-weight: 700 !important;
+}
+
+/* Optional: heading sizes from your variables (only for h1–h3) */
+.sheet.journal-entry.pkl .journal-page-content h1,
+.sheet.journal-entry.pkl .journal-entry-content h1,
+.sheet.journal-entry.pkl .prosemirror h1 {
+  font-size: var(--font-h1-size, 2rem);
+}
+
+.sheet.journal-entry.pkl .journal-page-content h2,
+.sheet.journal-entry.pkl .journal-entry-content h2,
+.sheet.journal-entry.pkl .prosemirror h2 {
+  font-size: var(--font-h2-size, 1.8rem);
+}
+
+.sheet.journal-entry.pkl .journal-page-content h3,
+.sheet.journal-entry.pkl .journal-entry-content h3,
+.sheet.journal-entry.pkl .prosemirror h3 {
+  font-size: var(--font-h3-size, 1.6rem);
+}
+
+/* =========================================
+   Blockquote Container (Read Aloud Box)
+   ========================================= */
+.sheet.journal-entry.pkl .journal-page-content blockquote,
+.sheet.journal-entry.pkl .journal-entry-content blockquote,
+.sheet.journal-entry.pkl .prosemirror blockquote {
+  margin: 1.5rem 0;
+  padding: 12px 16px;
+
+  background-color: var(--pklegends-color-card);
+  border-left: 4px solid var(--pklegends-blue);
+
+  font-style: italic;
+  color: var(--pklegends-color-dark);
+
+  box-shadow: 0 2px 6px var(--pklegends-shadow-15);
+}
+
+.sheet.journal-entry.pkl blockquote::before {
+  content: "READ ALOUD";
+  display: block;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pklegends-blue);
+  margin-bottom: 0.5rem;
+}
+
+/* =========================================
+   PAGE HEADER & FOOTER (Tiled, Fixed Height)
+   Elegant, narrow, non-scaling
+   ========================================= */
+
+.sheet.journal-entry.pkl .journal-page-content {
+  position: relative;
+}
+
+/* Header */
+.sheet.journal-entry.pkl .journal-page-content::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 48px;                 /* 👈 adjust height here */
+
+  margin: 0 0 14px 0;
+
+  background-image: url("./ui/journal-header.webp");
+  background-repeat: repeat-x;  /* 👈 key change */
+  background-position: center top;
+  background-size: auto 48px;   /* 👈 locks vertical size */
+
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+/* Footer */
+.sheet.journal-entry.pkl .journal-page-content::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 40px;
+
+  margin: 18px 0 0 0;
+
+  background-image: url("./ui/journal-footer.webp");
+  background-repeat: repeat-x;
+  background-position: center bottom;
+  background-size: auto 40px;
+
+  opacity: 0.9;
+  pointer-events: none;
+}
+/* ============================================================
+   SYSTEM-PROOF OVERRIDES (SAFE)
+   - Only targets what systems commonly override:
+     headings, page titles, blockquotes, links
+   - Does NOT force a global body font/color (avoids Shadowdark takeover)
+   ============================================================ */
+
+/* ---- Page title (top of page like "3. Crypt") ---- */
+.sheet.journal-entry.pkl .journal-page-header :is(h1, .page-title) {
+  color: var(--pklegends-header-color, #1a1a1a) !important;
+  font-family: var(--pklegends-font-headers) !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+}
+
+/* ---- Headings inside the page content (view + edit) ---- */
+.sheet.journal-entry.pkl :is(.journal-page-content, .journal-entry-content, .prosemirror)
+  :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--pklegends-header-color, #1a1a1a) !important;
+  font-family: var(--pklegends-font-headers) !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+}
+
+/* ---- Blockquote (Read Aloud) ---- */
+.sheet.journal-entry.pkl :is(.journal-page-content, .journal-entry-content, .prosemirror) blockquote {
+  margin: 1.5rem 0 !important;
+  padding: 12px 16px !important;
+
+  background: var(--pklegends-color-card) !important;
+  border-left: 4px solid var(--pklegends-blue) !important;
+
+  color: var(--pklegends-color-dark, #191813) !important;
+  font-style: italic !important;
+
+  box-shadow: 0 2px 6px var(--pklegends-shadow-15, rgba(0,0,0,.15)) !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+/* Ensure text INSIDE blockquote can’t be overridden */
+.sheet.journal-entry.pkl :is(.journal-page-content, .journal-entry-content, .prosemirror) blockquote * {
+  color: inherit !important;
+}
+
+/* Read Aloud label */
+.sheet.journal-entry.pkl :is(.journal-page-content, .journal-entry-content, .prosemirror) blockquote::before {
+  content: "READ ALOUD" !important;
+  display: block !important;
+
+  font-style: normal !important;
+  font-weight: 700 !important;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+
+  color: var(--pklegends-blue) !important;
+  margin-bottom: 0.5rem !important;
+
+  text-shadow: none !important;
+  opacity: 1 !important;
+}
+
+/* Optional: keep links consistent (systems often recolor links) */
+.sheet.journal-entry.pkl :is(.journal-page-content, .journal-entry-content, .prosemirror) a {
+  color: var(--pklegends-blue) !important;
+  text-decoration-color: var(--pklegends-blue) !important;
+}
+
